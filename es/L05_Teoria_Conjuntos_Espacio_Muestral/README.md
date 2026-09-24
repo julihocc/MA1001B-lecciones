@@ -1,5 +1,18 @@
 # Lección 05 - Teoría de Conjuntos y Espacios Muestrales
 
+## Rutas vigentes por audiencia — 24 de septiembre de 2026
+
+- **Exposición docente:** [presentación y libreta compactas](docente/README.md).
+  La presentación introduce teoría con un ejemplo autónomo; la libreta explica
+  su propio caso sintético antes del código.
+- **Estudio autogestionado del estudiante:** [presentación y libreta extensas](estudiante/README.md),
+  con scripts y figuras de apoyo.
+
+Las dos rutas se consultan por separado. Los nombres de archivos se conservaron,
+pero los compactos residen en `docente/` y los extensos en `estudiante/`.
+Las referencias de ruta en registros fechados más abajo describen versiones
+anteriores cuando así se indica.
+
 ## Corrección pedagógica del compacto — 24 de septiembre de 2026
 
 La presentación compacta enseña los fundamentos de conjuntos con un ejemplo
@@ -49,10 +62,10 @@ intersecciones y complementos, y distinguen eventos mutuamente excluyentes de
 eventos que juntos cubren el espacio muestral.
 
 - **Ruta compacta de clase:** 40 minutos dentro del bloque asignado a L05.
-- **Extensos para estudio:** `diapositivas/leccion_05.pdf` y
-  `notebooks/leccion_05_teoria_conjuntos_espacio_muestral.ipynb`.
-- **Compactos para exposición:** `diapositivas/leccion_05_compacta.pdf` (8 láminas) y
-  `notebooks/leccion_05_compacta.ipynb` (16 celdas, cinco de código).
+- **Extensos para estudio:** `estudiante/leccion_05.pdf` y
+  `estudiante/leccion_05_teoria_conjuntos_espacio_muestral.ipynb`.
+- **Compactos para exposición:** `docente/leccion_05_compacta.pdf` (8 láminas) y
+  `docente/leccion_05_compacta.ipynb` (16 celdas, cinco de código).
 - **Referencia canónica:** OpenStax, *Introductory Business Statistics 2e*,
   Capítulo 3, Secciones 3.1 y 3.2.
 - **Prerrequisitos:** Colecciones básicas en Python, variables categóricas de la
@@ -103,7 +116,7 @@ Al final de la lección, un estudiante puede:
 | 34-45 | Disyunción y exhaustividad | Comparar pares y justificar cada booleano. |
 | 45-50 | Integración | Resolver el evento Exprés retrasado y comprobar los objetivos. |
 
-El [PDF estudiantil](diapositivas/leccion_05.pdf) contiene una ruta central
+El [PDF estudiantil](estudiante/leccion_05.pdf) contiene una ruta central
 y una sección diferenciada de consulta, sin límite fijo de diapositivas.
 Las consignas anteceden a las soluciones; la consulta desarrolla simulación,
 
@@ -240,7 +253,7 @@ SHA-256 del PDF: `6097C8B134F2908A9B3CA028945C5D4B572FA2E4814E8435232CED76352D94
 ## Libreta de estudio — tercera fase, 20 de septiembre de 2026
 
 La guía estudiantil
-[`notebooks/leccion_05_teoria_conjuntos_espacio_muestral.ipynb`](notebooks/leccion_05_teoria_conjuntos_espacio_muestral.ipynb)
+[`estudiante/leccion_05_teoria_conjuntos_espacio_muestral.ipynb`](estudiante/leccion_05_teoria_conjuntos_espacio_muestral.ipynb)
 integra los tres pasos en un solo estado acumulativo. Construye en memoria el
 espacio muestral de ocho miembros y los 480 despachos sintéticos, conserva las
 identidades de fila sembradas, embebe tres figuras editables y concluye con
@@ -289,7 +302,7 @@ HTML (revisar también todas las respuestas desplegadas):
 
 ```powershell
 uv run jupyter nbconvert --to html --output-dir <directorio-temporal> `
-  es/L05_Teoria_Conjuntos_Espacio_Muestral/notebooks/leccion_05_teoria_conjuntos_espacio_muestral.ipynb
+  es/L05_Teoria_Conjuntos_Espacio_Muestral/estudiante/leccion_05_teoria_conjuntos_espacio_muestral.ipynb
 ```
 
 La libreta es autocontenida: no descarga datos, no lee archivos del repositorio,
@@ -384,7 +397,7 @@ Ejecutar la libreta y guardar todas las salidas de celda:
 
 ```powershell
 uv run jupyter nbconvert --execute --to notebook --inplace `
-  es/L05_Teoria_Conjuntos_Espacio_Muestral/notebooks/leccion_05_teoria_conjuntos_espacio_muestral.ipynb
+  es/L05_Teoria_Conjuntos_Espacio_Muestral/estudiante/leccion_05_teoria_conjuntos_espacio_muestral.ipynb
 ```
 
 Compila dos veces desde el directorio `diapositivas/`:
@@ -399,7 +412,7 @@ El repositorio lo almacena mediante Git LFS.
 
 ## Libreta de Estudio
 
-`notebooks/leccion_05_teoria_conjuntos_espacio_muestral.ipynb` integra los tres
+`estudiante/leccion_05_teoria_conjuntos_espacio_muestral.ipynb` integra los tres
 pasos en un estado acumulativo, embebe las tres figuras y ofrece ejercicios
 editables, respuestas plegables y aserciones sobre las cifras canónicas. Es
 autocontenida: no lee los scripts, las figuras retenidas ni archivos de datos.
@@ -407,7 +420,7 @@ autocontenida: no lee los scripts, las figuras retenidas ni archivos de datos.
 Para ejecutarla localmente desde la raíz del repositorio:
 
 ```bash
-uv run jupyter nbconvert --execute --to notebook --inplace es/L05_Teoria_Conjuntos_Espacio_Muestral/notebooks/leccion_05_teoria_conjuntos_espacio_muestral.ipynb
+uv run jupyter nbconvert --execute --to notebook --inplace es/L05_Teoria_Conjuntos_Espacio_Muestral/estudiante/leccion_05_teoria_conjuntos_espacio_muestral.ipynb
 ```
 
 También puede subirse directamente a Google Colab o abrirse con el kernel de

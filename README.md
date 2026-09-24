@@ -5,6 +5,15 @@ The repository contains academic lesson material in English and Spanish:
 slides, source code, figures, notebooks, and student-facing documentation.
 It has no student records, private course operations, or instructor-only notes.
 
+## Lesson routes by audience
+
+For lessons with both routes, keep compact slides and notebook under
+`instructor/` or `docente/` for classroom presentation. Keep extended slides
+and notebook under `student/` or `estudiante/` for independent study. Each
+route explains its own examples. Shared scripts and figures may remain in
+technical folders at the lesson root. The [English L05](en/L05_Set_Theory_Sample_Space/README.md)
+and [Spanish L05](es/L05_Teoria_Conjuntos_Espacio_Muestral/README.md) show this layout.
+
 ## Use
 
 ```text

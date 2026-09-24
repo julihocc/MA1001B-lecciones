@@ -1,5 +1,17 @@
 # Lesson 05 - Set Theory and Sample Spaces
 
+## Current routes by audience — 24 September 2026
+
+- **Instructor presentation:** [compact slides and notebook](instructor/README.md).
+  The slides introduce theory with a self-contained example; the notebook
+  explains its own synthetic case before the code.
+- **Student independent study:** [extended slides and notebook](student/README.md),
+  with supporting scripts and figures.
+
+The two routes are consulted separately. File names were retained, but compact
+artifacts now live in `instructor/` and extended artifacts in `student/`.
+Path references in dated records below describe earlier versions where noted.
+
 ## Compact-route teaching correction — 24 September 2026
 
 The compact slides teach set foundations through a self-contained die
@@ -47,11 +59,11 @@ Cartesian products, events, union, intersection, complement, disjointness, and
 exhaustiveness with readable Python.
 
 - **Track:** English, MA1001B.
-- **Class route:** `slides/lesson_05_compact.pdf` (8 slides) and
-  `notebooks/lesson_05_compact.ipynb` (16 cells, five code cells).
-- **Extended study:** `slides/lesson_05.pdf` and
-  `notebooks/lesson_05_set_theory_sample_space.ipynb`.
-- **Deck:** `slides/lesson_05.pdf`. There is no
+- **Class route:** `instructor/lesson_05_compact.pdf` (8 slides) and
+  `instructor/lesson_05_compact.ipynb` (16 cells, five code cells).
+- **Extended study:** `student/lesson_05.pdf` and
+  `student/lesson_05_set_theory_sample_space.ipynb`.
+- **Deck:** `student/lesson_05.pdf`. There is no
   slide-count ceiling; explanations are divided into student-readable pages.
 - **Reference:** OpenStax, *Introductory Business Statistics 2e*, Sections 3.1
   and 3.2.
@@ -134,7 +146,7 @@ remain visible and testable.
 
 ## Student deck
 
-`slides/lesson_05.tex` and its compiled PDF follow the route
+`student/lesson_05.tex` and its compiled PDF follow the route
 
 `intuition -> formal definition -> worked example -> implementation -> interpretation`.
 
@@ -148,7 +160,7 @@ notes or facilitation instructions.
 
 ## Reproducible student notebook
 
-[`notebooks/lesson_05_set_theory_sample_space.ipynb`](notebooks/lesson_05_set_theory_sample_space.ipynb)
+[`student/lesson_05_set_theory_sample_space.ipynb`](student/lesson_05_set_theory_sample_space.ipynb)
 is an executable companion, not a replacement for the deck. It:
 
 - introduces context, objectives, formulas, and references to PDF revision
@@ -222,7 +234,7 @@ Execute the notebook and retain its outputs:
 
 ```powershell
 uv run jupyter nbconvert --execute --to notebook --inplace `
-  en/L05_Set_Theory_Sample_Space/notebooks/lesson_05_set_theory_sample_space.ipynb
+  en/L05_Set_Theory_Sample_Space/student/lesson_05_set_theory_sample_space.ipynb
 ```
 
 Compile twice from `slides/`:
