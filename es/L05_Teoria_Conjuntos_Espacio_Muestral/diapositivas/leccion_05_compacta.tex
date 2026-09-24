@@ -1,164 +1,131 @@
 \documentclass[aspectratio=169,11pt,spanish]{beamer}
 \input{../../../_preambulo_beamer.tex}
 \input{../../../_comandos_beamer.tex}
-\title[L05 · 40 minutos]{Teoría de conjuntos y espacios muestrales}
+\title[L05 · Fundamentos]{Teoría de conjuntos y espacios muestrales}
 \begin{document}
 \shorthandoff{"}
-\begin{frame}{L05 · Un despacho, tres características}
-\framesubtitle{00–02 min · Caso}
-Un despacho registra \textbf{turno} (Día/Noche), \textbf{servicio} (Estándar/Exprés) y \textbf{estado} (A tiempo/Retrasado).
+
+\begin{frame}{L05 · ¿Qué vamos a contar?}
+Un despacho tiene \textbf{turno}, \textbf{servicio} y \textbf{estado}.
 
 \medskip
-\textbf{Pregunta:} ¿qué despachos pueden ser nocturnos o retrasados?
+\textbf{Pregunta de trabajo:} de 480 despachos sintéticos, ¿cuántos fueron
+nocturnos y retrasados? ¿Cuántos fueron nocturnos o retrasados?
 
 \medskip
-Trabajaremos con ocho tipos posibles y frecuencias de 480 despachos \textbf{sintéticos}. No representan a una empresa real.
+Antes de programar, necesitamos definir qué es un elemento del conjunto,
+cuál es el universo y qué significan las operaciones.
 \end{frame}
-\begin{frame}{Un resultado es una tupla; $S$ reúne las posibilidades}
-\framesubtitle{02–07 min · Modelo}
+
+\begin{frame}{Resultados posibles}
+Un resultado es una terna
 \[
-\omega=(\text{turno},\text{servicio},\text{estado}),\qquad S=T\times V\times E.
+(\text{turno},\text{servicio},\text{estado}).
 \]
-$T=\{\text{Día},\text{Noche}\}$, $V=\{\text{Estándar},\text{Exprés}\}$ y $E=\{\text{A tiempo},\text{Retrasado}\}$.
+Cada característica tiene dos valores:
 \[
-|S|=2\cdot2\cdot2=8.
+S=\{\text{Día},\text{Noche}\}\times
+  \{\text{Estándar},\text{Exprés}\}\times
+  \{\text{A tiempo},\text{Retrasado}\},\qquad |S|=8.
 \]
-\textbf{Comprueba:} ¿cuáles son las dos tuplas de Noche, Exprés?
-
-\medskip
-\textbf{Respuesta:} (Noche, Exprés, A tiempo) y (Noche, Exprés, Retrasado).
+$S$ enumera las combinaciones posibles. Un mismo resultado puede aparecer
+en varios despachos.
 \end{frame}
-\begin{frame}{Notebook · Enumerar las ocho tuplas}
-\framesubtitle{07–10 min · Celda 1}
-\texttt{product(TURNOS, SERVICIOS, ESTADOS)} construye $S$ en el orden de las categorías.
 
-\medskip
-\textbf{Ejecuta la celda 1.} Comprueba que aparecen ocho tuplas distintas. La primera es (Día, Estándar, A tiempo); la última es (Noche, Exprés, Retrasado).
-
-\medskip
-Una tupla identifica un \textbf{tipo de resultado}, no un despacho individual.
-\end{frame}
-\begin{frame}{Ocho posibilidades; 480 registros}
-\framesubtitle{10–14 min · Celda 2}
-La celda 2 asigna a las ocho tuplas sus frecuencias sintéticas, generadas por el script extenso con semilla 42.
+\begin{frame}{Registros individuales y universo de trabajo}
+Cada despacho simulado tendrá un \textbf{identificador único} $i$ y un
+resultado $x_i\in S$.
 \[
-\sum_{\omega\in S}n(\omega)=480,\qquad |S|=8.
+U=\{\text{identificadores de los 480 despachos}\},\qquad |U|=480.
 \]
-Por ejemplo, (Día, Estándar, A tiempo) aparece 196 veces.
+Dos identificadores distintos pueden tener el mismo resultado:
+$x_i=x_j$ aunque $i\ne j$.
 
 \medskip
-\textbf{Comprueba:} si aparece otro despacho de ese tipo, ¿cambia $|S|$?
-
-\medskip
-\textbf{Respuesta:} no; aumenta $n(\omega)$, no el número de posibilidades.
+Al contar despachos, los elementos de nuestros conjuntos serán
+\textbf{identificadores de registros}.
 \end{frame}
-\begin{frame}{Los eventos seleccionan tipos de resultado}
-\framesubtitle{14–18 min · Celda 3}
-\[
-A=\{\omega\in S:\text{turno = Noche}\},\qquad
-B=\{\omega\in S:\text{estado = Retrasado}\}.
-\]
-$A$ y $B$ son subconjuntos de $S$, con cuatro tipos cada uno.
 
-\medskip
-\textbf{Antes de ejecutar:} ¿pertenece (Noche, Exprés, Retrasado) a ambos?
-
-\medskip
-Sí. La misma tupla puede satisfacer dos condiciones.
-\end{frame}
-\begin{frame}{Intersección, unión y complemento}
-\framesubtitle{18–23 min · Predicción}
-\[
-\begin{array}{ll}
-A\cap B &: \text{Noche y Retrasado}\quad |A\cap B|=2,\\[3pt]
-A\cup B &: \text{Noche o Retrasado}\quad |A\cup B|=6,\\[3pt]
-A^c=S\setminus A &: \text{Día}\quad |A^c|=4.
-\end{array}
-\]
-La \textbf{o} es inclusiva: una tupla que cumple ambas condiciones entra una sola vez en $A\cup B$.
-
-\medskip
-\textbf{Comprueba:} $|A\cup B|=4+4-2=6$.
-\end{frame}
-\begin{frame}{Notebook · Tipos posibles y registros observados}
-\framesubtitle{23–26 min · Celda 3}
+\begin{frame}{Un ejemplo pequeño antes de simular}
 \centering
-\begin{tabular}{lrr}
-\toprule Evento & Tipos posibles & Registros sintéticos\\ \midrule
-$A$ & 4 & 172\\
-$B$ & 4 & 86\\
-$A\cap B$ & 2 & 45\\
-$A\cup B$ & 6 & 213\\
-$A^c$ & 4 & 308\\ \bottomrule
+\begin{tabular}{clll}
+\toprule Identificador & Turno & Servicio & Estado\\ \midrule
+1 & Día & Estándar & A tiempo\\
+2 & Noche & Estándar & A tiempo\\
+3 & Noche & Exprés & Retrasado\\
+4 & Noche & Exprés & Retrasado\\ \bottomrule
 \end{tabular}
 \par\medskip\raggedright
-\textbf{Ejecuta la celda 3.} ¿Por qué 45 no es la cardinalidad de $A\cap B$?
-
-\medskip
-Porque 45 cuenta despachos observados; la intersección contiene dos tipos.
+En este ejemplo, $U_0=\{1,2,3,4\}$. Los registros 3 y 4 comparten
+resultado, pero siguen siendo \textbf{dos elementos distintos} de $U_0$.
 \end{frame}
-\begin{frame}{Disyunción y exhaustividad son preguntas distintas}
-\framesubtitle{26–30 min · Definiciones}
-Un par es \textbf{disjunto} si $X\cap Y=\varnothing$. Es \textbf{exhaustivo} si $X\cup Y=S$.
 
-\medskip
-Para $A$ (Noche) y $B$ (Retrasado):
+\begin{frame}{Conjuntos e intersección}
+Sobre los identificadores de $U_0$, definimos
 \[
-|A\cap B|=2,\qquad |A\cup B|=6.
+A=\{i:\text{el despacho }i\text{ es de Noche}\}=\{2,3,4\},
 \]
-No son disjuntos ni exhaustivos.
-
-\medskip
-\textbf{Pregunta:} ¿qué dos tipos quedan fuera de $A\cup B$?
-
-\medskip
-Los de Día y A tiempo, uno por cada servicio.
-\end{frame}
-\begin{frame}{Notebook · Un par que sí particiona $S$}
-\framesubtitle{30–33 min · Celda 4}
-Sea $C$ = Estándar y $D$ = Exprés.
 \[
-C\cap D=\varnothing,\qquad C\cup D=S.
+B=\{i:\text{el despacho }i\text{ está Retrasado}\}=\{3,4\}.
 \]
-\textbf{Ejecuta la celda 4.} Contrasta $(A,B)$ con $(C,D)$.
-
-\medskip
-\centering
-\begin{tabular}{lcc}
-\toprule Par & Disjunto & Exhaustivo\\ \midrule
-$A,B$ & No & No\\
-$C,D$ & Sí & Sí\\ \bottomrule
-\end{tabular}
-\end{frame}
-\begin{frame}{Integra · Una consulta nueva}
-\framesubtitle{33–37 min · Celda 5}
-Define $F$ = Exprés y Retrasado.
-
-\medskip
-\textbf{Antes de ejecutar:} predice $|F|$, los registros sintéticos de $F$, $|F\cap A^c|$ y $|F\cup A^c|$.
-
-\medskip
-Pista: $A^c$ es el conjunto de resultados de Día.
-
-\medskip
-Ejecuta la celda 5 y explica cada número en su unidad: tipo posible o registro observado.
-\end{frame}
-\begin{frame}{Comprueba la respuesta}
-\framesubtitle{37–39 min · Interpretación}
+La intersección exige \textbf{ambas} condiciones:
 \[
-|F|=2,\qquad n(F)=40,\qquad
-|F\cap A^c|=1,\qquad |F\cup A^c|=5.
+A\cap B=\{3,4\},\qquad |A\cap B|=2.
 \]
-Una tupla es Exprés, Retrasado y Día. La otra es Exprés, Retrasado y Noche.
-
-\medskip
-\textbf{Salida de clase:} explica por qué $|F|$ y $n(F)$ responden preguntas distintas.
+La cardinalidad es el número de \textbf{elementos del conjunto}.
 \end{frame}
-\begin{frame}{Para seguir estudiando}
-\framesubtitle{39–40 min · Cierre}
-El notebook extenso desarrolla la simulación de los 480 despachos, las figuras y más ejercicios. Los tres scripts muestran cómo se generan y analizan los registros.
+
+\begin{frame}{Unión y conteo sin duplicados}
+La unión acepta una condición, la otra o ambas:
+\[
+A\cup B=\{2,3,4\},\qquad |A\cup B|=3.
+\]
+Los identificadores 3 y 4 aparecen en ambos conjuntos, pero cada uno
+entra una sola vez en la unión. Por eso
+\[
+|A\cup B|=|A|+|B|-|A\cap B|=3+2-2=3.
+\]
+Esta igualdad servirá para comprobar el resultado de la simulación.
+\end{frame}
+
+\begin{frame}{Complemento: siempre respecto al universo}
+El complemento de $A$ reúne los identificadores que están en $U_0$ y
+no están en $A$:
+\[
+A^c=U_0\setminus A=\{1\}.
+\]
+Así, $A$ y $A^c$ separan todo el universo sin traslape:
+\[
+A\cap A^c=\varnothing,\qquad A\cup A^c=U_0.
+\]
+En la práctica, $A^c$ serán los despachos del turno de Día.
+\end{frame}
+
+\begin{frame}{Disyunción y exhaustividad}
+Dos conjuntos $X,Y\subseteq U$ son \textbf{disjuntos} si
+$X\cap Y=\varnothing$. Son \textbf{exhaustivos} si $X\cup Y=U$.
 
 \medskip
-\textbf{Puente a L06:} cuando el espacio muestral crece, enumerarlo a mano deja de ser práctico. Necesitaremos reglas de conteo.
+En el ejemplo, los conjuntos de despachos Estándar y Exprés son
+$C=\{1,2\}$ y $D=\{3,4\}$:
+\[
+C\cap D=\varnothing,\qquad C\cup D=U_0.
+\]
+La primera igualdad habla de traslape; la segunda, de cobertura.
+\end{frame}
+
+\begin{frame}{Ahora, la práctica en la libreta}
+\begin{enumerate}
+\item Simular 480 despachos con identificadores únicos.
+\item Formar $A$ (Noche) y $B$ (Retrasado) filtrando esos identificadores.
+\item Calcular $|A|$, $|B|$, $|A\cap B|$, $|A\cup B|$ y $|A^c|$.
+\item Comprobar $|A\cup B|=|A|+|B|-|A\cap B|$.
+\item Comparar disyunción y exhaustividad con Estándar/Exprés.
+\end{enumerate}
+Las cardinalidades de $A$, $B$ y sus operaciones contarán \textbf{despachos}.
+
+\medskip
+{\scriptsize Fundamentos: OpenStax, \emph{Introductory Business Statistics 2e},
+secciones 3.1 y 3.2. El caso de despachos es sintético.}
 \end{frame}
 \end{document}

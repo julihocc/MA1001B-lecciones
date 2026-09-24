@@ -1,5 +1,20 @@
 # Lección 05 - Teoría de Conjuntos y Espacios Muestrales
 
+## Corrección pedagógica del compacto — 24 de septiembre de 2026
+
+La presentación compacta enseña primero los fundamentos de conjuntos con
+cuatro despachos de ejemplo; ya no reproduce celdas ni adelanta las cifras de
+la práctica. La libreta compacta vuelve a simular 480 despachos con la semilla
+y los parámetros del script extenso. En ella $A$ y $B$ son conjuntos de
+identificadores de registros, por lo que $|A\cap B|=45$ despachos. $S$ sólo
+enumera las ocho combinaciones posibles de categorías. También se corrigieron
+las operaciones de $F$: $|F|=40$, $|F\cap A^c|=25$ y $|F\cup A^c|=323$.
+
+Las cinco celdas de código se ejecutaron dos veces desde espacios de nombres
+limpios; las salidas coincidieron con las guardadas. Cada PDF compacto compiló
+dos veces y se revisaron visualmente sus nueve páginas. La ejecución alojada
+en Colab y la sincronización del enlace publicado requieren comprobación nueva.
+
 ## Corrección de accesibilidad — 23 de septiembre de 2026
 
 La matriz de pertenencia conserva datos, categorías y colores, pero sus
@@ -34,7 +49,7 @@ eventos que juntos cubren el espacio muestral.
 - **Ruta compacta de clase:** 40 minutos dentro del bloque asignado a L05.
 - **Extensos para estudio:** `diapositivas/leccion_05.pdf` y
   `notebooks/leccion_05_teoria_conjuntos_espacio_muestral.ipynb`.
-- **Compactos para exposición:** `diapositivas/leccion_05_compacta.pdf` (12 láminas) y
+- **Compactos para exposición:** `diapositivas/leccion_05_compacta.pdf` (9 láminas) y
   `notebooks/leccion_05_compacta.ipynb` (11 celdas, cinco de código).
 - **Referencia canónica:** OpenStax, *Introductory Business Statistics 2e*,
   Capítulo 3, Secciones 3.1 y 3.2.
@@ -45,19 +60,23 @@ eventos que juntos cubren el espacio muestral.
 
 ## Ruta compacta — clase de 40 minutos
 
-La presentación y la libreta compactas se revisaron para esta demo de L05.
-Abrir ambas y ejecutar cinco celdas de código; el cómputo tarda segundos y
-queda incluido en cada bloque. La libreta usa la biblioteca estándar y las ocho
-frecuencias sintéticas verificadas del script con semilla 42. La generación de
-480 filas y sus gráficos permanece en el material extenso de estudio.
+La presentación expone primero los fundamentos matemáticos mediante un ejemplo
+manual de cuatro registros: elementos, universo, cardinalidad, intersección,
+unión, complemento, disyunción y exhaustividad. La libreta compacta desarrolla
+después la práctica: simula los 480 despachos con la semilla 42 y los parámetros
+del script extenso, y aplica las operaciones a conjuntos de identificadores.
+Por ello $|A\cap B|=45$ cuenta despachos nocturnos y retrasados. El espacio de
+ocho resultados posibles sólo describe las combinaciones de categorías.
+El cálculo usa NumPy y pandas, disponibles en el entorno de la lección.
 
 | Minutos | Objetivo y diapositivas/celdas | Acción docente y comprobación | Transición |
 |---:|---|---|---|
-| 00–10 | Modelo y ocho tuplas; láminas 1–3, celda 1. | Planteo el despacho, construyo $S$ y compruebo que tiene ocho tipos. | Distinguir registros. |
-| 10–14 | Frecuencias sintéticas; lámina 4, celda 2. | Comparo 480 registros con ocho tipos; compruebo que repetir una tupla no cambia $|S|$. | Definir eventos. |
-| 14–26 | Eventos y operaciones; láminas 5–7, celda 3. | Pido predecir intersección, unión y complemento; ejecuto y comparo tipos con registros. | Comparar pares. |
-| 26–33 | Disyunción y exhaustividad; láminas 8–9, celda 4. | Contrasto A–B con C–D y verifico cada propiedad por separado. | Aplicar ambas condiciones. |
-| 33–40 | Integración y cierre; láminas 10–12, celda 5. | Pido definir F, anticipar 2/40/1/5 y explicar las unidades; enlazo con L06. | Fin de L05. |
+| 00–10 | Fundamentos; láminas 1–9. | Explico los conjuntos sobre identificadores con el ejemplo manual, sin mostrar resultados de la simulación. | Abrir la práctica. |
+| 10–13 | Posibilidades; celda 1. | Enumero las ocho combinaciones posibles. | Simular registros. |
+| 13–20 | Simulación; celda 2. | Genero 480 filas y leo las frecuencias calculadas. | Formar conjuntos. |
+| 20–28 | Operaciones; celda 3. | Pido predecir y cuento identificadores en intersección, unión y complemento. | Comparar pares. |
+| 28–33 | Propiedades; celda 4. | Contrasto disyunción y exhaustividad sobre los 480 registros. | Consulta nueva. |
+| 33–40 | Integración; celda 5. | Formo $F$, compruebo la unión y explico cada cifra en despachos. | Fin de L05. |
 
 Esta es una estimación de conducción, no un ensayo cronometrado en aula.
 

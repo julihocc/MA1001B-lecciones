@@ -1,5 +1,20 @@
 # Lesson 05 - Set Theory and Sample Spaces
 
+## Compact-route teaching correction — 24 September 2026
+
+The compact slides teach set foundations first through a four-dispatch
+example; they no longer narrate notebook cells or reveal the practice counts.
+The compact notebook again simulates 480 dispatches with the seed and parameters
+of the extended script. Here $A$ and $B$ are sets of record identifiers, so
+$|A\cap B|=45$ dispatches. $S$ lists only the eight possible category
+combinations. The $F$ operations now give $|F|=40$, $|F\cap A^c|=25$, and
+$|F\cup A^c|=323$.
+
+All five code cells ran twice in fresh namespaces, and their results matched
+the saved outputs. Each compact PDF compiled twice, and all nine pages were
+visually reviewed. Hosted Colab execution and synchronization of the published
+link still need a new check.
+
 ## Accessibility correction — 23 September 2026
 
 The membership matrix retains its data, categories, and colors, while its
@@ -31,7 +46,7 @@ Cartesian products, events, union, intersection, complement, disjointness, and
 exhaustiveness with readable Python.
 
 - **Track:** English, MA1001B.
-- **Class route:** `slides/lesson_05_compact.pdf` (12 slides) and
+- **Class route:** `slides/lesson_05_compact.pdf` (9 slides) and
   `notebooks/lesson_05_compact.ipynb` (11 cells, five code cells).
 - **Extended study:** `slides/lesson_05.pdf` and
   `notebooks/lesson_05_set_theory_sample_space.ipynb`.
@@ -44,19 +59,22 @@ exhaustiveness with readable Python.
 
 ## Compact route — 40-minute class
 
-The compact slides and notebook were revised for this L05 demo. Open both and
-run five code cells; computation takes seconds within the allotted blocks.
-The notebook uses only the standard library and eight verified synthetic
-frequencies from the seed-42 script. Generating 480 rows and their figures
-remains in the extended study material.
+The compact slides first teach the mathematical foundations with a four-record
+example: elements, universe, cardinality, intersection, union, complement,
+disjointness, and exhaustiveness. The notebook then provides the practice: it
+simulates 480 dispatches with seed 42 and the extended script's parameters and
+applies set operations to their identifiers. Thus $|A\cap B|=45$ counts night,
+delayed dispatches. The eight-outcome space only describes the combinations
+of category values. This practice uses NumPy and pandas from the lesson environment.
 
 | Minutes | Objective and slides/cells | Instructor action and check | Transition |
 |---:|---|---|---|
-| 00–10 | Model and eight tuples; slides 1–3, cell 1. | Introduce the dispatch, build $S$, and check that it has eight types. | Distinguish records. |
-| 10–14 | Synthetic frequencies; slide 4, cell 2. | Compare 480 records with eight types; check that repeating a tuple does not change $|S|$. | Define events. |
-| 14–26 | Events and operations; slides 5–7, cell 3. | Ask for predictions of intersection, union, and complement; run and compare types with records. | Compare pairs. |
-| 26–33 | Disjointness and exhaustiveness; slides 8–9, cell 4. | Contrast A–B with C–D and check each property separately. | Apply both conditions. |
-| 33–40 | Integration and close; slides 10–12, cell 5. | Define F, predict 2/40/1/5, and explain the units; bridge to L06. | End L05. |
+| 00–10 | Foundations; slides 1–9. | Explain sets of identifiers with the hand-worked example, without simulation results. | Open the practice. |
+| 10–13 | Possibilities; cell 1. | List the eight possible combinations. | Simulate records. |
+| 13–20 | Simulation; cell 2. | Generate 480 rows and read the calculated frequencies. | Form sets. |
+| 20–28 | Operations; cell 3. | Ask for predictions and count identifiers in intersection, union, and complement. | Compare pairs. |
+| 28–33 | Properties; cell 4. | Contrast disjointness and exhaustiveness over the 480 records. | New query. |
+| 33–40 | Integration; cell 5. | Form $F$, check the union, and interpret every value in dispatches. | End L05. |
 
 This is an instructor timing estimate, not a timed classroom rehearsal.
 

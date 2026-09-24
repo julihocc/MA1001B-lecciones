@@ -1,163 +1,129 @@
 \documentclass[aspectratio=169,11pt,english]{beamer}
 \input{../../../_preambulo_beamer.tex}
 \input{../../../_comandos_beamer.tex}
-\title[L05 · 40 minutes]{Set Theory and Sample Spaces}
+\title[L05 · Foundations]{Set Theory and Sample Spaces}
 \begin{document}
-\begin{frame}{L05 · One dispatch, three features}
-\framesubtitle{00–02 min · Case}
-A dispatch records its \textbf{shift} (Day/Night), \textbf{service} (Standard/Express), and \textbf{status} (On time/Delayed).
+
+\begin{frame}{L05 · What will we count?}
+A dispatch has a \textbf{shift}, \textbf{service}, and \textbf{status}.
 
 \medskip
-\textbf{Question:} which dispatches can be at night or delayed?
+\textbf{Working question:} among 480 synthetic dispatches, how many were
+at night and delayed? How many were at night or delayed?
 
 \medskip
-We use eight possible types and frequencies from 480 \textbf{synthetic} dispatches. They do not represent a real company.
+Before writing code, we need to define a set element, the universe,
+and the meaning of each operation.
 \end{frame}
-\begin{frame}{One outcome is a tuple; $S$ collects the possibilities}
-\framesubtitle{02–07 min · Model}
+
+\begin{frame}{Possible outcomes}
+An outcome is a triple
 \[
-\omega=(\text{shift},\text{service},\text{status}),\qquad S=T\times V\times E.
+(\text{shift},\text{service},\text{status}).
 \]
-$T=\{\text{Day},\text{Night}\}$, $V=\{\text{Standard},\text{Express}\}$, and $E=\{\text{On time},\text{Delayed}\}$.
+Each feature has two values:
 \[
-|S|=2\cdot2\cdot2=8.
+S=\{\text{Day},\text{Night}\}\times
+  \{\text{Standard},\text{Express}\}\times
+  \{\text{On time},\text{Delayed}\},\qquad |S|=8.
 \]
-\textbf{Check:} what are the two Night, Express tuples?
-
-\medskip
-\textbf{Answer:} (Night, Express, On time) and (Night, Express, Delayed).
+$S$ lists possible combinations. The same outcome can occur in several
+dispatches.
 \end{frame}
-\begin{frame}{Notebook · Enumerate the eight tuples}
-\framesubtitle{07–10 min · Cell 1}
-\texttt{product(SHIFTS, SERVICES, STATUSES)} builds $S$ in category order.
 
-\medskip
-\textbf{Run cell 1.} Check that it shows eight distinct tuples. The first is (Day, Standard, On time); the last is (Night, Express, Delayed).
-
-\medskip
-A tuple identifies an \textbf{outcome type}, not an individual dispatch.
-\end{frame}
-\begin{frame}{Eight possibilities; 480 records}
-\framesubtitle{10–14 min · Cell 2}
-Cell 2 assigns synthetic frequencies to the eight tuples. The extended script generated them with seed 42.
+\begin{frame}{Individual records and the working universe}
+Each simulated dispatch has a \textbf{unique identifier} $i$ and an
+outcome $x_i\in S$.
 \[
-\sum_{\omega\in S}n(\omega)=480,\qquad |S|=8.
+U=\{\text{identifiers of the 480 dispatches}\},\qquad |U|=480.
 \]
-For example, (Day, Standard, On time) occurs 196 times.
+Different identifiers can have the same outcome:
+$x_i=x_j$ even when $i\ne j$.
 
 \medskip
-\textbf{Check:} if another dispatch has that type, does $|S|$ change?
-
-\medskip
-\textbf{Answer:} no; $n(\omega)$ increases, while the number of possibilities stays eight.
+When counting dispatches, the elements of our sets are
+\textbf{record identifiers}.
 \end{frame}
-\begin{frame}{Events select outcome types}
-\framesubtitle{14–18 min · Cell 3}
-\[
-A=\{\omega\in S:\text{shift = Night}\},\qquad
-B=\{\omega\in S:\text{status = Delayed}\}.
-\]
-$A$ and $B$ are subsets of $S$, each containing four types.
 
-\medskip
-\textbf{Before running:} does (Night, Express, Delayed) belong to both?
-
-\medskip
-Yes. The same tuple can satisfy two conditions.
-\end{frame}
-\begin{frame}{Intersection, union, and complement}
-\framesubtitle{18–23 min · Prediction}
-\[
-\begin{array}{ll}
-A\cap B &: \text{Night and Delayed}\quad |A\cap B|=2,\\[3pt]
-A\cup B &: \text{Night or Delayed}\quad |A\cup B|=6,\\[3pt]
-A^c=S\setminus A &: \text{Day}\quad |A^c|=4.
-\end{array}
-\]
-The \textbf{or} is inclusive: a tuple satisfying both conditions appears once in $A\cup B$.
-
-\medskip
-\textbf{Check:} $|A\cup B|=4+4-2=6$.
-\end{frame}
-\begin{frame}{Notebook · Possible types and observed records}
-\framesubtitle{23–26 min · Cell 3}
+\begin{frame}{A small example before the simulation}
 \centering
-\begin{tabular}{lrr}
-\toprule Event & Possible types & Synthetic records\\ \midrule
-$A$ & 4 & 172\\
-$B$ & 4 & 86\\
-$A\cap B$ & 2 & 45\\
-$A\cup B$ & 6 & 213\\
-$A^c$ & 4 & 308\\ \bottomrule
+\begin{tabular}{clll}
+\toprule Identifier & Shift & Service & Status\\ \midrule
+1 & Day & Standard & On time\\
+2 & Night & Standard & On time\\
+3 & Night & Express & Delayed\\
+4 & Night & Express & Delayed\\ \bottomrule
 \end{tabular}
 \par\medskip\raggedright
-\textbf{Run cell 3.} Why is 45 not the cardinality of $A\cap B$?
-
-\medskip
-Because 45 counts observed dispatches; the intersection contains two types.
+Here $U_0=\{1,2,3,4\}$. Records 3 and 4 have the same outcome,
+but they are \textbf{two distinct elements} of $U_0$.
 \end{frame}
-\begin{frame}{Disjointness and exhaustiveness ask different questions}
-\framesubtitle{26–30 min · Definitions}
-A pair is \textbf{disjoint} if $X\cap Y=\varnothing$. It is \textbf{exhaustive} if $X\cup Y=S$.
 
-\medskip
-For $A$ (Night) and $B$ (Delayed):
+\begin{frame}{Sets and intersection}
+Using the identifiers in $U_0$, define
 \[
-|A\cap B|=2,\qquad |A\cup B|=6.
+A=\{i:\text{dispatch }i\text{ is at Night}\}=\{2,3,4\},
 \]
-They are neither disjoint nor exhaustive.
-
-\medskip
-\textbf{Question:} which two types are outside $A\cup B$?
-
-\medskip
-The Day and On time types, one for each service.
-\end{frame}
-\begin{frame}{Notebook · A pair that partitions $S$}
-\framesubtitle{30–33 min · Cell 4}
-Let $C$ = Standard and $D$ = Express.
 \[
-C\cap D=\varnothing,\qquad C\cup D=S.
+B=\{i:\text{dispatch }i\text{ is Delayed}\}=\{3,4\}.
 \]
-\textbf{Run cell 4.} Compare $(A,B)$ with $(C,D)$.
-
-\medskip
-\centering
-\begin{tabular}{lcc}
-\toprule Pair & Disjoint & Exhaustive\\ \midrule
-$A,B$ & No & No\\
-$C,D$ & Yes & Yes\\ \bottomrule
-\end{tabular}
-\end{frame}
-\begin{frame}{Integrate · A new question}
-\framesubtitle{33–37 min · Cell 5}
-Define $F$ = Express and Delayed.
-
-\medskip
-\textbf{Before running:} predict $|F|$, the number of synthetic records in $F$, $|F\cap A^c|$, and $|F\cup A^c|$.
-
-\medskip
-Hint: $A^c$ is the set of Day outcomes.
-
-\medskip
-Run cell 5 and explain each number in its unit: possible type or observed record.
-\end{frame}
-\begin{frame}{Check the answer}
-\framesubtitle{37–39 min · Interpretation}
+The intersection requires \textbf{both} conditions:
 \[
-|F|=2,\qquad n(F)=40,\qquad
-|F\cap A^c|=1,\qquad |F\cup A^c|=5.
+A\cap B=\{3,4\},\qquad |A\cap B|=2.
 \]
-One tuple is Express, Delayed, and Day. The other is Express, Delayed, and Night.
-
-\medskip
-\textbf{Exit question:} why do $|F|$ and $n(F)$ answer different questions?
+Cardinality is the number of \textbf{elements in the set}.
 \end{frame}
-\begin{frame}{Continue studying}
-\framesubtitle{39–40 min · Close}
-The extended notebook develops the simulation of 480 dispatches, figures, and further exercises. The three scripts show how records are generated and analyzed.
+
+\begin{frame}{Union and counting without duplicates}
+The union accepts either condition, including both together:
+\[
+A\cup B=\{2,3,4\},\qquad |A\cup B|=3.
+\]
+Identifiers 3 and 4 are in both sets, yet each enters the union once.
+Therefore,
+\[
+|A\cup B|=|A|+|B|-|A\cap B|=3+2-2=3.
+\]
+We will use this identity to check the simulation.
+\end{frame}
+
+\begin{frame}{Complement: always relative to a universe}
+The complement of $A$ contains identifiers in $U_0$ that are not in $A$:
+\[
+A^c=U_0\setminus A=\{1\}.
+\]
+$A$ and $A^c$ partition the universe without overlap:
+\[
+A\cap A^c=\varnothing,\qquad A\cup A^c=U_0.
+\]
+In the practice, $A^c$ will contain Day dispatches.
+\end{frame}
+
+\begin{frame}{Disjointness and exhaustiveness}
+Two sets $X,Y\subseteq U$ are \textbf{disjoint} if
+$X\cap Y=\varnothing$. They are \textbf{exhaustive} if $X\cup Y=U$.
 
 \medskip
-\textbf{Bridge to L06:} as the sample space grows, listing every outcome becomes impractical. We will need counting rules.
+In the small example, the Standard and Express dispatch sets are
+$C=\{1,2\}$ and $D=\{3,4\}$:
+\[
+C\cap D=\varnothing,\qquad C\cup D=U_0.
+\]
+The first equation concerns overlap; the second concerns coverage.
+\end{frame}
+
+\begin{frame}{Now apply the ideas in the notebook}
+\begin{enumerate}
+\item Simulate 480 dispatches with unique identifiers.
+\item Form $A$ (Night) and $B$ (Delayed) by filtering those identifiers.
+\item Calculate $|A|$, $|B|$, $|A\cap B|$, $|A\cup B|$, and $|A^c|$.
+\item Check $|A\cup B|=|A|+|B|-|A\cap B|$.
+\item Compare disjointness and exhaustiveness using Standard/Express.
+\end{enumerate}
+Cardinalities of $A$, $B$, and their operations will count \textbf{dispatches}.
+
+\medskip
+{\scriptsize Foundations: OpenStax, \emph{Introductory Business Statistics 2e},
+Sections 3.1 and 3.2. The dispatch example is synthetic.}
 \end{frame}
 \end{document}
