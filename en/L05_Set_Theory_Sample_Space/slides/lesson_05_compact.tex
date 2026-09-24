@@ -4,126 +4,113 @@
 \title[L05 · Foundations]{Set Theory and Sample Spaces}
 \begin{document}
 
-\begin{frame}{L05 · What will we count?}
-A dispatch has a \textbf{shift}, \textbf{service}, and \textbf{status}.
+\begin{frame}{L05 · An experiment and its outcomes}
+A \textbf{random experiment} has an outcome we do not know before it occurs.
+Consider one roll of a six-sided die.
+\[
+S=\{1,2,3,4,5,6\},\qquad |S|=6.
+\]
+The \textbf{sample space} $S$ contains every possible outcome.
+One roll produces one element of $S$.
 
 \medskip
-\textbf{Working question:} among 480 synthetic dispatches, how many were
-at night and delayed? How many were at night or delayed?
+The \textbf{cardinality} $|S|$ is the number of distinct elements in $S$.
+\end{frame}
+
+\begin{frame}{An event is a subset}
+An \textbf{event} collects outcomes satisfying a condition.
+For the die, define
+\[
+A=\{2,4,6\}\quad\text{(an even number)},
+\]
+\[
+B=\{4,5,6\}\quad\text{(at least four)}.
+\]
+Both are subsets of $S$, and $|A|=|B|=3$.
 
 \medskip
-Before writing code, we need to define a set element, the universe,
-and the meaning of each operation.
+If the result is 4, both $A$ and $B$ occur; one outcome can belong
+to more than one event.
 \end{frame}
 
-\begin{frame}{Possible outcomes}
-An outcome is a triple
+\begin{frame}{Intersection: satisfy both conditions}
+The intersection keeps only shared elements:
 \[
-(\text{shift},\text{service},\text{status}).
+A\cap B=\{x\in S:x\in A\ \text{and}\ x\in B\}.
 \]
-Each feature has two values:
+In this example,
 \[
-S=\{\text{Day},\text{Night}\}\times
-  \{\text{Standard},\text{Express}\}\times
-  \{\text{On time},\text{Delayed}\},\qquad |S|=8.
+A\cap B=\{4,6\},\qquad |A\cap B|=2.
 \]
-$S$ lists possible combinations. The same outcome can occur in several
-dispatches.
+Four and six are even and are also at least four.
 \end{frame}
 
-\begin{frame}{Individual records and the working universe}
-Each simulated dispatch has a \textbf{unique identifier} $i$ and an
-outcome $x_i\in S$.
+\begin{frame}{Union: satisfy at least one condition}
+The union contains elements of $A$, of $B$, or of both:
 \[
-U=\{\text{identifiers of the 480 dispatches}\},\qquad |U|=480.
+A\cup B=\{x\in S:x\in A\ \text{or}\ x\in B\}.
 \]
-Different identifiers can have the same outcome:
-$x_i=x_j$ even when $i\ne j$.
-
-\medskip
-When counting dispatches, the elements of our sets are
-\textbf{record identifiers}.
+The \textbf{or} is inclusive. Therefore,
+\[
+A\cup B=\{2,4,5,6\},\qquad |A\cup B|=4.
+\]
+Each outcome is listed once in a set.
 \end{frame}
 
-\begin{frame}{A small example before the simulation}
-\centering
-\begin{tabular}{clll}
-\toprule Identifier & Shift & Service & Status\\ \midrule
-1 & Day & Standard & On time\\
-2 & Night & Standard & On time\\
-3 & Night & Express & Delayed\\
-4 & Night & Express & Delayed\\ \bottomrule
-\end{tabular}
-\par\medskip\raggedright
-Here $U_0=\{1,2,3,4\}$. Records 3 and 4 have the same outcome,
-but they are \textbf{two distinct elements} of $U_0$.
+\begin{frame}{Count a union without double-counting}
+Adding $|A|+|B|$ counts each element of $A\cap B$ twice.
+Subtract one copy of each:
+\[
+|A\cup B|=|A|+|B|-|A\cap B|.
+\]
+For the events above:
+\[
+4=3+3-2.
+\]
+This identity holds for any two finite sets.
 \end{frame}
 
-\begin{frame}{Sets and intersection}
-Using the identifiers in $U_0$, define
+\begin{frame}{Complement: relative to a universe}
+The complement of $A$ contains outcomes in $S$ that are not in $A$:
 \[
-A=\{i:\text{dispatch }i\text{ is at Night}\}=\{2,3,4\},
+A^c=S\setminus A=\{1,3,5\},\qquad |A^c|=3.
+\]
+$A$ and $A^c$ partition the sample space:
+\[
+A\cap A^c=\varnothing,\qquad A\cup A^c=S,
 \]
 \[
-B=\{i:\text{dispatch }i\text{ is Delayed}\}=\{3,4\}.
+|A^c|=|S|-|A|=6-3=3.
 \]
-The intersection requires \textbf{both} conditions:
-\[
-A\cap B=\{3,4\},\qquad |A\cap B|=2.
-\]
-Cardinality is the number of \textbf{elements in the set}.
-\end{frame}
-
-\begin{frame}{Union and counting without duplicates}
-The union accepts either condition, including both together:
-\[
-A\cup B=\{2,3,4\},\qquad |A\cup B|=3.
-\]
-Identifiers 3 and 4 are in both sets, yet each enters the union once.
-Therefore,
-\[
-|A\cup B|=|A|+|B|-|A\cap B|=3+2-2=3.
-\]
-We will use this identity to check the simulation.
-\end{frame}
-
-\begin{frame}{Complement: always relative to a universe}
-The complement of $A$ contains identifiers in $U_0$ that are not in $A$:
-\[
-A^c=U_0\setminus A=\{1\}.
-\]
-$A$ and $A^c$ partition the universe without overlap:
-\[
-A\cap A^c=\varnothing,\qquad A\cup A^c=U_0.
-\]
-In the practice, $A^c$ will contain Day dispatches.
+A complement is ambiguous until its universe is specified.
 \end{frame}
 
 \begin{frame}{Disjointness and exhaustiveness}
-Two sets $X,Y\subseteq U$ are \textbf{disjoint} if
-$X\cap Y=\varnothing$. They are \textbf{exhaustive} if $X\cup Y=U$.
+Two events $X,Y\subseteq S$ are \textbf{disjoint} if
+$X\cap Y=\varnothing$. They are \textbf{exhaustive} if $X\cup Y=S$.
 
 \medskip
-In the small example, the Standard and Express dispatch sets are
-$C=\{1,2\}$ and $D=\{3,4\}$:
+Let $C=\{1,3,5\}$ (odd) and $D=\{2,4,6\}$ (even). Then
 \[
-C\cap D=\varnothing,\qquad C\cup D=U_0.
+C\cap D=\varnothing,\qquad C\cup D=S.
 \]
-The first equation concerns overlap; the second concerns coverage.
+$C$ and $D$ have both properties. Disjointness concerns
+\textbf{overlap}; exhaustiveness concerns \textbf{coverage}.
 \end{frame}
 
-\begin{frame}{Now apply the ideas in the notebook}
-\begin{enumerate}
-\item Simulate 480 dispatches with unique identifiers.
-\item Form $A$ (Night) and $B$ (Delayed) by filtering those identifiers.
-\item Calculate $|A|$, $|B|$, $|A\cap B|$, $|A\cup B|$, and $|A^c|$.
-\item Check $|A\cup B|=|A|+|B|-|A\cap B|$.
-\item Compare disjointness and exhaustiveness using Standard/Express.
-\end{enumerate}
-Cardinalities of $A$, $B$, and their operations will count \textbf{dispatches}.
+\begin{frame}{Checks for your results}
+For events $A,B\subseteq S$:
+\[
+A\cap B\subseteq A,\qquad A\cap B\subseteq B,
+\]
+\[
+A\subseteq A\cup B,\qquad B\subseteq A\cup B.
+\]
+Hence $|A\cap B|$ cannot exceed $|A|$ or $|B|$, and
+$|A\cup B|$ cannot be smaller than either one.
 
 \medskip
-{\scriptsize Foundations: OpenStax, \emph{Introductory Business Statistics 2e},
-Sections 3.1 and 3.2. The dispatch example is synthetic.}
+{\scriptsize Reference: OpenStax, \emph{Introductory Business Statistics 2e},
+Sections 3.1 and 3.2. The die example is self-contained.}
 \end{frame}
 \end{document}

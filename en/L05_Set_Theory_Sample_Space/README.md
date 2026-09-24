@@ -2,8 +2,8 @@
 
 ## Compact-route teaching correction — 24 September 2026
 
-The compact slides teach set foundations first through a four-dispatch
-example; they no longer narrate notebook cells or reveal the practice counts.
+The compact slides teach set foundations through a self-contained die
+example. They do not mention the notebook, its case, or its results.
 The compact notebook again simulates 480 dispatches with the seed and parameters
 of the extended script. Here $A$ and $B$ are sets of record identifiers, so
 $|A\cap B|=45$ dispatches. $S$ lists only the eight possible category
@@ -11,7 +11,7 @@ combinations. The $F$ operations now give $|F|=40$, $|F\cap A^c|=25$, and
 $|F\cup A^c|=323$.
 
 All five code cells ran twice in fresh namespaces, and their results matched
-the saved outputs. Each compact PDF compiled twice, and all nine pages were
+the saved outputs. Each compact PDF compiled twice, and all eight pages were
 visually reviewed. Hosted Colab execution and synchronization of the published
 link still need a new check.
 
@@ -46,7 +46,7 @@ Cartesian products, events, union, intersection, complement, disjointness, and
 exhaustiveness with readable Python.
 
 - **Track:** English, MA1001B.
-- **Class route:** `slides/lesson_05_compact.pdf` (9 slides) and
+- **Class route:** `slides/lesson_05_compact.pdf` (8 slides) and
   `notebooks/lesson_05_compact.ipynb` (11 cells, five code cells).
 - **Extended study:** `slides/lesson_05.pdf` and
   `notebooks/lesson_05_set_theory_sample_space.ipynb`.
@@ -59,8 +59,8 @@ exhaustiveness with readable Python.
 
 ## Compact route — 40-minute class
 
-The compact slides first teach the mathematical foundations with a four-record
-example: elements, universe, cardinality, intersection, union, complement,
+The compact slides teach the mathematical foundations with a self-contained
+die example: elements, universe, cardinality, intersection, union, complement,
 disjointness, and exhaustiveness. The notebook then provides the practice: it
 simulates 480 dispatches with seed 42 and the extended script's parameters and
 applies set operations to their identifiers. Thus $|A\cap B|=45$ counts night,
@@ -69,7 +69,7 @@ of category values. This practice uses NumPy and pandas from the lesson environm
 
 | Minutes | Objective and slides/cells | Instructor action and check | Transition |
 |---:|---|---|---|
-| 00–10 | Foundations; slides 1–9. | Explain sets of identifiers with the hand-worked example, without simulation results. | Open the practice. |
+| 00–10 | Foundations; slides 1–8. | Explain the events in the self-contained die example. | Start a new case. |
 | 10–13 | Possibilities; cell 1. | List the eight possible combinations. | Simulate records. |
 | 13–20 | Simulation; cell 2. | Generate 480 rows and read the calculated frequencies. | Form sets. |
 | 20–28 | Operations; cell 3. | Ask for predictions and count identifiers in intersection, union, and complement. | Compare pairs. |
@@ -92,8 +92,8 @@ By the end, a student can:
 5. Implement and interpret these operations in Python, including the new event
    `F = Express and Delayed`.
 
-Every objective has a worked example, an executable activity, and a check in
-the deck and notebook.
+The compact deck gives a self-contained mathematical example; the notebook
+provides a separate executable dispatch practice and numerical checks.
 
 ## Synthetic dispatch model
 
