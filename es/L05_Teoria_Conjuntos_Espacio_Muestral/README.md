@@ -4,14 +4,16 @@
 
 La presentación compacta enseña los fundamentos de conjuntos con un ejemplo
 autónomo de un dado. No menciona la libreta, su caso ni sus cifras. La libreta
-compacta vuelve a simular 480 despachos con la semilla
-y los parámetros del script extenso. En ella $A$ y $B$ son conjuntos de
-identificadores de registros, por lo que $|A\cap B|=45$ despachos. $S$ sólo
-enumera las ocho combinaciones posibles de categorías. También se corrigieron
-las operaciones de $F$: $|F|=40$, $|F\cap A^c|=25$ y $|F\cup A^c|=323$.
+compacta es también autónoma: presenta el caso sintético de 480 despachos,
+explicita la semilla y las probabilidades, distingue resultados posibles de
+registros y explica cada salida. En ella $A$ y $B$ son conjuntos de
+identificadores de registros, por lo que $|A\cap B|=45$ despachos. $S$ enumera
+las ocho combinaciones posibles de categorías. Las operaciones de $F$ dan
+$|F|=40$, $|F\cap A^c|=25$ y $|F\cup A^c|=323$.
 
-Las cinco celdas de código se ejecutaron dos veces desde espacios de nombres
-limpios; las salidas coincidieron con las guardadas. Cada PDF compacto compiló
+Se conservaron las cinco celdas de código y sus salidas ya comprobadas en dos
+ejecuciones locales desde espacios de nombres limpios; esta revisión cambia
+solamente el texto de la libreta. Cada PDF compacto compiló
 dos veces y se revisaron visualmente sus ocho páginas. La ejecución alojada
 en Colab y la sincronización del enlace publicado requieren comprobación nueva.
 
@@ -50,7 +52,7 @@ eventos que juntos cubren el espacio muestral.
 - **Extensos para estudio:** `diapositivas/leccion_05.pdf` y
   `notebooks/leccion_05_teoria_conjuntos_espacio_muestral.ipynb`.
 - **Compactos para exposición:** `diapositivas/leccion_05_compacta.pdf` (8 láminas) y
-  `notebooks/leccion_05_compacta.ipynb` (11 celdas, cinco de código).
+  `notebooks/leccion_05_compacta.ipynb` (16 celdas, cinco de código).
 - **Referencia canónica:** OpenStax, *Introductory Business Statistics 2e*,
   Capítulo 3, Secciones 3.1 y 3.2.
 - **Prerrequisitos:** Colecciones básicas en Python, variables categóricas de la
@@ -62,9 +64,10 @@ eventos que juntos cubren el espacio muestral.
 
 La presentación expone los fundamentos matemáticos mediante un ejemplo
 autónomo de un dado: elementos, universo, cardinalidad, intersección,
-unión, complemento, disyunción y exhaustividad. La libreta compacta desarrolla
-después la práctica: simula los 480 despachos con la semilla 42 y los parámetros
-del script extenso, y aplica las operaciones a conjuntos de identificadores.
+unión, complemento, disyunción y exhaustividad. La libreta compacta presenta
+por sí misma el caso, los supuestos de simulación y los conceptos necesarios
+para interpretar la práctica: simula 480 despachos con semilla 42 y aplica
+las operaciones a conjuntos de identificadores.
 Por ello $|A\cap B|=45$ cuenta despachos nocturnos y retrasados. El espacio de
 ocho resultados posibles sólo describe las combinaciones de categorías.
 El cálculo usa NumPy y pandas, disponibles en el entorno de la lección.

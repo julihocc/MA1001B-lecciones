@@ -4,14 +4,15 @@
 
 The compact slides teach set foundations through a self-contained die
 example. They do not mention the notebook, its case, or its results.
-The compact notebook again simulates 480 dispatches with the seed and parameters
-of the extended script. Here $A$ and $B$ are sets of record identifiers, so
+The compact notebook is self-contained too: it introduces the synthetic case
+of 480 dispatches, states the seed and probabilities, distinguishes possible
+outcomes from records, and explains each output. Here $A$ and $B$ are sets of record identifiers, so
 $|A\cap B|=45$ dispatches. $S$ lists only the eight possible category
 combinations. The $F$ operations now give $|F|=40$, $|F\cap A^c|=25$, and
 $|F\cup A^c|=323$.
 
-All five code cells ran twice in fresh namespaces, and their results matched
-the saved outputs. Each compact PDF compiled twice, and all eight pages were
+The five code cells and their saved outputs were preserved from two prior local
+runs in fresh namespaces; this revision changes only notebook prose. Each compact PDF compiled twice, and all eight pages were
 visually reviewed. Hosted Colab execution and synchronization of the published
 link still need a new check.
 
@@ -47,7 +48,7 @@ exhaustiveness with readable Python.
 
 - **Track:** English, MA1001B.
 - **Class route:** `slides/lesson_05_compact.pdf` (8 slides) and
-  `notebooks/lesson_05_compact.ipynb` (11 cells, five code cells).
+  `notebooks/lesson_05_compact.ipynb` (16 cells, five code cells).
 - **Extended study:** `slides/lesson_05.pdf` and
   `notebooks/lesson_05_set_theory_sample_space.ipynb`.
 - **Deck:** `slides/lesson_05.pdf`. There is no
@@ -61,9 +62,10 @@ exhaustiveness with readable Python.
 
 The compact slides teach the mathematical foundations with a self-contained
 die example: elements, universe, cardinality, intersection, union, complement,
-disjointness, and exhaustiveness. The notebook then provides the practice: it
-simulates 480 dispatches with seed 42 and the extended script's parameters and
-applies set operations to their identifiers. Thus $|A\cap B|=45$ counts night,
+disjointness, and exhaustiveness. The notebook introduces its own case,
+simulation assumptions, and mathematical definitions before the practice. It
+simulates 480 dispatches with seed 42 and applies set operations to their
+identifiers. Thus $|A\cap B|=45$ counts night,
 delayed dispatches. The eight-outcome space only describes the combinations
 of category values. This practice uses NumPy and pandas from the lesson environment.
 
