@@ -1,96 +1,41 @@
-# Lesson 05 - Set Theory and Sample Spaces
+# Lesson 05 — Set Theory and Sample Spaces
 
-## Current routes by audience — 24 September 2026
+## Current version — 24 September 2026
 
-- **Instructor presentation:** [compact slides and notebook](instructor/README.md).
-  The slides introduce theory with a self-contained example; the notebook
-  explains its own synthetic case before the code.
-- **Student independent study:** [extended slides and notebook](student/README.md),
-  with supporting scripts and figures.
+The eight-slide **compact presentation** explains theory through a die:
+sample space, events, intersection, union, complement, disjointness, and
+exhaustiveness. It stands on its own. The 16-cell **compact notebook** (five
+code cells) independently develops a coded example with 480 synthetic
+dispatches. It distinguishes eight possible outcome types from observed
+frequencies and performs operations on dispatch IDs. Explain the change
+of universe when switching resources.
 
-The two routes are consulted separately. File names were retained, but compact
-artifacts now live in `instructor/` and extended artifacts in `student/`.
-Path references in dated records below describe earlier versions where noted.
+- Instructor: [presentation](instructor/lesson_05_compact.pdf),
+  [LaTeX source](instructor/lesson_05_compact.tex), and
+  [worked notebook](instructor/lesson_05_compact.ipynb).
+- Student self-study: [extended PDF](student/lesson_05.pdf),
+  [LaTeX source](student/lesson_05.tex), and
+  [extended notebook](student/lesson_05_set_theory_sample_space.ipynb).
+- Earlier compact versions: `antecedentes/pre-autonomia-2026-09-24/`.
+- Reference: OpenStax, *Introductory Business Statistics 2e*, 3.1–3.2.
+- Data: all dispatch records are synthetic.
 
-## Compact-route teaching correction — 24 September 2026
+### Estimated 40-minute compact route
 
-The compact slides teach set foundations through a self-contained die
-example. They do not mention the notebook, its case, or its results.
-The compact notebook is self-contained too: it introduces the synthetic case
-of 480 dispatches, states the seed and probabilities, distinguishes possible
-outcomes from records, and explains each output. Here $A$ and $B$ are sets of record identifiers, so
-$|A\cap B|=45$ dispatches. $S$ lists only the eight possible category
-combinations. The $F$ operations now give $|F|=40$, $|F\cap A^c|=25$, and
-$|F\cup A^c|=323$.
-
-The five code cells and their saved outputs were preserved from two prior local
-runs in fresh namespaces; this revision changes only notebook prose. Each compact PDF compiled twice, and all eight pages were
-visually reviewed. Hosted Colab execution and synchronization of the published
-link still need a new check.
-
-## Accessibility correction — 23 September 2026
-
-The membership matrix retains its data, categories, and colors, while its
-numeric annotations are now black (`#000000`). Against `#EC2661`, the
-calculated contrast is 5.02:1 (previously 4.19:1 with white digits); it is
-higher on the pale background. I regenerated the figure, the extensive
-notebook outputs, and both PDF decks, and visually checked the matrix slide.
-The three scripts retain their canonical counts. The compact notebook now
-links to the extensive notebook via its public GitHub path, which also works
-from Colab; the local copy remains beside it. The new hosted run and weekly
-propagation are recorded separately.
-The extensive notebook now points to the current 75-page deck. The deck
-identifies the worked F solution as part of the companion notebook rather
-than promising a separate solution slide; older page counts below are history.
-
-The subsequent accessibility review added a text equivalent for all 40
-positions of the membership matrix (eight outcomes by five operations) to
-the extensive notebook. The other two figures already state their values and
-units in nearby text. Only the `operations-interpretation` Markdown cell
-changed: all 23 code cells and saved outputs match the preceding run.
-`nbformat.validate` passed with 41 cells, and HTML rendered again. The HTML
-exporter still warns that the three output images lack `alt` attributes;
-adjacent explanation does not remove that warning or constitute a screen
-reader test.
-
-This package provides an extended student guide and a 40-minute class route.
-One fully synthetic dispatch experiment connects
-Cartesian products, events, union, intersection, complement, disjointness, and
-exhaustiveness with readable Python.
-
-- **Track:** English, MA1001B.
-- **Class route:** `instructor/lesson_05_compact.pdf` (8 slides) and
-  `instructor/lesson_05_compact.ipynb` (16 cells, five code cells).
-- **Extended study:** `student/lesson_05.pdf` and
-  `student/lesson_05_set_theory_sample_space.ipynb`.
-- **Deck:** `student/lesson_05.pdf`. There is no
-  slide-count ceiling; explanations are divided into student-readable pages.
-- **Reference:** OpenStax, *Introductory Business Statistics 2e*, Sections 3.1
-  and 3.2.
-- **Data:** all 480 dispatches, frequencies, and probabilities are invented
-  teaching assumptions. They are not data or estimates from a company.
-
-## Compact route — 40-minute class
-
-The compact slides teach the mathematical foundations with a self-contained
-die example: elements, universe, cardinality, intersection, union, complement,
-disjointness, and exhaustiveness. The notebook introduces its own case,
-simulation assumptions, and mathematical definitions before the practice. It
-simulates 480 dispatches with seed 42 and applies set operations to their
-identifiers. Thus $|A\cap B|=45$ counts night,
-delayed dispatches. The eight-outcome space only describes the combinations
-of category values. This practice uses NumPy and pandas from the lesson environment.
-
-| Minutes | Objective and slides/cells | Instructor action and check | Transition |
+| Minutes | Goal and resource | Instructor action and check | Transition |
 |---:|---|---|---|
-| 00–10 | Foundations; slides 1–8. | Explain the events in the self-contained die example. | Start a new case. |
-| 10–13 | Possibilities; cell 1. | List the eight possible combinations. | Simulate records. |
-| 13–20 | Simulation; cell 2. | Generate 480 rows and read the calculated frequencies. | Form sets. |
-| 20–28 | Operations; cell 3. | Ask for predictions and count identifiers in intersection, union, and complement. | Compare pairs. |
-| 28–33 | Properties; cell 4. | Contrast disjointness and exhaustiveness over the 480 records. | New query. |
-| 33–40 | Integration; cell 5. | Form $F$, check the union, and interpret every value in dispatches. | End L05. |
+| 00–10 | Concepts and die universe; deck pp. 1–2. | Define experiment, outcome, sample space, and event; check that an event is a subset of S. | Set operations. |
+| 10–18 | Operations; deck pp. 3–6. | Find intersection, union without duplicates, and complement; check cardinalities. | Event properties. |
+| 18–23 | Disjointness and exhaustiveness; deck pp. 7–8. | Check empty intersection and union equal to S separately. | Change universe. |
+| 23–28 | Eight types; notebook section 1, code cell 3. | Run Cartesian product and check `|S|=8`. | Observed records. |
+| 28–34 | Simulation; notebook section 2, code cell 6. | Run 480 dispatches with seed 42; distinguish type and record units. | Operations on IDs. |
+| 34–38 | Events and properties; notebook sections 3–4, code cells 9 and 12. | Check 45 in A∩B, 213 in A∪B, and C,D disjoint and exhaustive. | Final query. |
+| 38–40 | Query F; notebook section 5, code cell 15. | Check 40 delayed express dispatches and interpret the answer. | Close L05. |
 
-This is an instructor timing estimate, not a timed classroom rehearsal.
+This is an instructor estimate, not a timed classroom rehearsal. Local runs
+with locked dependencies and visual review are recorded separately. The dated
+notes below describe earlier stages and may mention historical paths, counts,
+or publication states; the current resources are linked above.
 
 ## Learning outcomes
 
@@ -106,8 +51,8 @@ By the end, a student can:
 5. Implement and interpret these operations in Python, including the new event
    `F = Express and Delayed`.
 
-The compact deck gives a self-contained mathematical example; the notebook
-provides a separate executable dispatch practice and numerical checks.
+Every objective has a worked example, an executable activity, and a check in
+the deck and notebook.
 
 ## Synthetic dispatch model
 
@@ -199,24 +144,16 @@ HTML export was checked structurally for the complete notebook and its three
 embedded figures. A full browser visual review of the local HTML remains
 subject to the local `file:` URL policy; no Colab validation is claimed.
 
-## Package structure
+## Current package structure
 
 ```text
 L05_Set_Theory_Sample_Space/
-|-- README.md
-|-- notebooks/
-|   `-- lesson_05_set_theory_sample_space.ipynb
-|-- src/
-|   |-- set_theory_01_sample_space.py
-|   |-- set_theory_02_set_operations.py
-|   `-- set_theory_03_disjoint_events.py
-|-- figures/
-|   |-- set_theory_01_sample_space.png
-|   |-- set_theory_02_set_operations.png
-|   `-- set_theory_03_disjoint_events.png
-`-- slides/
-    |-- lesson_05.tex
-    `-- lesson_05.pdf
+├── instructor/   compact presentation (.tex and .pdf), compact notebook
+├── student/      extended presentation (.tex and .pdf), extended notebook
+├── antecedentes/ earlier compact versions
+├── src/         three shared incremental scripts
+├── figures/     three shared figures
+└── README.md
 ```
 
 ## Running the package
@@ -237,7 +174,7 @@ uv run jupyter nbconvert --execute --to notebook --inplace `
   en/L05_Set_Theory_Sample_Space/student/lesson_05_set_theory_sample_space.ipynb
 ```
 
-Compile twice from `slides/`:
+Compile twice from `student/`:
 
 ```bash
 pdflatex -interaction=nonstopmode -halt-on-error lesson_05.tex
@@ -256,3 +193,10 @@ for mutually exclusive events. The text is CC BY-NC-SA 4.0. The dispatch case,
 simulation, figures, code, results, and F comparison are original course
 materials based on synthetic data.
 
+## 2026-09-25 · compact code guidance
+
+Every code cell in the compact instructor notebook now carries explanatory comments beside the relevant operation. The executable Python and saved outputs were preserved; a fresh run reproduced the saved outputs. Student materials were not changed.
+
+| Notebook | Code cells | SHA-256 |
+|---|---:|---|
+| [lesson_05_compact.ipynb](instructor/lesson_05_compact.ipynb) | 5 | 265D251948104735BDE3C9F58275A8666BA767839D96F6A01A04E46E69861F3F |

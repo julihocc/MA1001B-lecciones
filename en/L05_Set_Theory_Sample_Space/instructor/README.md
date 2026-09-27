@@ -1,9 +1,9 @@
-# L05 · Instructor presentation
+# Lesson materials · instructor
 
-This folder contains only the compact classroom route. The
-[theory slides](lesson_05_compact.pdf) introduce the mathematics through a
-self-contained example; the [LaTeX source](lesson_05_compact.tex) is beside the
-PDF. The [practice notebook](lesson_05_compact.ipynb) explains its synthetic
-case and calculations within the notebook.
+## 2026-09-25 · compact code guidance
 
-Student self-study has its own [index](../student/README.md).
+Every code cell in the compact instructor notebook now carries explanatory comments beside the relevant operation. The executable Python and saved outputs were preserved; a fresh run reproduced the saved outputs. Student materials were not changed.
+
+| Notebook | Code cells | SHA-256 |
+|---|---:|---|
+| [lesson_05_compact.ipynb](lesson_05_compact.ipynb) | 5 | 265D251948104735BDE3C9F58275A8666BA767839D96F6A01A04E46E69861F3F |

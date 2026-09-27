@@ -1,9 +1,9 @@
-# L05 · Exposición docente
+# Materiales de lección · docente
 
-Esta carpeta contiene sólo la ruta compacta para conducir la clase. La
-[presentación teórica](leccion_05_compacta.pdf) introduce los fundamentos con
-un ejemplo autónomo; su [fuente LaTeX](leccion_05_compacta.tex) queda junto al
-PDF. La [libreta de práctica](leccion_05_compacta.ipynb) explica por sí misma
-el caso sintético y permite ejecutar los cálculos durante la exposición.
+## 25/09/2026 · comentarios guía en compactos
 
-La ruta de estudio del alumnado tiene su propio [índice](../estudiante/README.md).
+Cada celda de código de la libreta compacta docente contiene ahora comentarios explicativos junto a la operación pertinente. Se conservaron el Python ejecutable y las salidas guardadas; una ejecución limpia reprodujo esas salidas. No se cambiaron materiales estudiantiles.
+
+| Libreta | Celdas de código | SHA-256 |
+|---|---:|---|
+| [leccion_05_compacta.ipynb](leccion_05_compacta.ipynb) | 5 | 0604523AB80CB50BCAC3656F4D767524C7B5E4A0B6A307777B98E8E91C1D8BDE |

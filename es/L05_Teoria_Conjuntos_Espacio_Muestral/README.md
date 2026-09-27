@@ -1,100 +1,43 @@
-# Lección 05 - Teoría de Conjuntos y Espacios Muestrales
+# Lección 05 — Teoría de conjuntos y espacios muestrales
 
-## Rutas vigentes por audiencia — 24 de septiembre de 2026
+## Versión vigente — 24 de septiembre de 2026
 
-- **Exposición docente:** [presentación y libreta compactas](docente/README.md).
-  La presentación introduce teoría con un ejemplo autónomo; la libreta explica
-  su propio caso sintético antes del código.
-- **Estudio autogestionado del estudiante:** [presentación y libreta extensas](estudiante/README.md),
-  con scripts y figuras de apoyo.
+La **presentación compacta** de ocho láminas expone la teoría mediante un dado:
+espacio muestral, eventos, intersección, unión, complemento, disyunción y
+exhaustividad. Se entiende sin abrir la libreta. La **libreta compacta** de
+16 celdas (cinco de código) desarrolla por sí sola un ejemplo de 480 despachos
+sintéticos; distingue los ocho tipos posibles de las frecuencias observadas y
+resuelve operaciones sobre identificadores de despachos. El cambio de universo
+entre ambos recursos se explica antes de abrir la libreta.
 
-Las dos rutas se consultan por separado. Los nombres de archivos se conservaron,
-pero los compactos residen en `docente/` y los extensos en `estudiante/`.
-Las referencias de ruta en registros fechados más abajo describen versiones
-anteriores cuando así se indica.
+- Docente: [presentación](docente/leccion_05_compacta.pdf),
+  [fuente LaTeX](docente/leccion_05_compacta.tex) y
+  [libreta desarrollada](docente/leccion_05_compacta.ipynb).
+- Estudiante, autoestudio:
+  [PDF extenso](estudiante/leccion_05.pdf),
+  [fuente LaTeX](estudiante/leccion_05.tex) y
+  [libreta extensa](estudiante/leccion_05_teoria_conjuntos_espacio_muestral.ipynb).
+- Versiones compactas anteriores: `antecedentes/pre-autonomia-2026-09-24/`.
+- Referencia: OpenStax, *Introductory Business Statistics 2e*, 3.1–3.2.
+- Datos: los despachos son enteramente sintéticos.
 
-## Corrección pedagógica del compacto — 24 de septiembre de 2026
+### Ruta docente compacta estimada: 40 minutos
 
-La presentación compacta enseña los fundamentos de conjuntos con un ejemplo
-autónomo de un dado. No menciona la libreta, su caso ni sus cifras. La libreta
-compacta es también autónoma: presenta el caso sintético de 480 despachos,
-explicita la semilla y las probabilidades, distingue resultados posibles de
-registros y explica cada salida. En ella $A$ y $B$ son conjuntos de
-identificadores de registros, por lo que $|A\cap B|=45$ despachos. $S$ enumera
-las ocho combinaciones posibles de categorías. Las operaciones de $F$ dan
-$|F|=40$, $|F\cap A^c|=25$ y $|F\cup A^c|=323$.
-
-Se conservaron las cinco celdas de código y sus salidas ya comprobadas en dos
-ejecuciones locales desde espacios de nombres limpios; esta revisión cambia
-solamente el texto de la libreta. Cada PDF compacto compiló
-dos veces y se revisaron visualmente sus ocho páginas. La ejecución alojada
-en Colab y la sincronización del enlace publicado requieren comprobación nueva.
-
-## Corrección de accesibilidad — 23 de septiembre de 2026
-
-La matriz de pertenencia conserva datos, categorías y colores, pero sus
-anotaciones numéricas ahora son negras (`#000000`). Sobre el rosa `#EC2661`,
-el contraste calculado es 5.02:1 (antes 4.19:1 con dígitos blancos); sobre
-el fondo claro es mayor. Regeneré la figura, las salidas de la libreta extensa
-y los PDF extenso y compacto, y comprobé visualmente la diapositiva de la
-matriz. Los tres scripts mantienen los conteos canónicos. El enlace del
-compacto a la libreta extensa usa ahora la ruta pública de GitHub, que también
-funciona al abrir el compacto en Colab; la copia local sigue junto a él.
-La nueva ejecución alojada y la propagación semanal se registran por separado.
-Las referencias de páginas de la libreta extensa se alinearon con el PDF
-vigente de 55 páginas; el número de páginas del mazo histórico queda sólo
-como antecedente más abajo.
-
-La revisión posterior de accesibilidad añadió a la libreta extensa un
-equivalente textual de las 40 posiciones de la matriz (ocho resultados por
-cinco operaciones). Las otras dos figuras ya tienen sus valores y unidades en
-el texto adyacente. Sólo cambió la celda Markdown `interpretar-operaciones`:
-las 27 celdas de código y sus salidas siguen idénticas a la ejecución previa.
-`nbformat.validate` pasó con 59 celdas y el HTML volvió a renderizar. El
-exportador HTML todavía advierte que las tres imágenes de salida carecen de
-atributo `alt`; la explicación cercana no elimina ese aviso ni equivale por
-sí sola a una prueba con lector de pantalla.
-
-Esta lección utiliza un experimento de despacho completamente sintético para
-conectar resultados de negocio con espacios muestrales y eventos. Los estudiantes enumeran todos
-los resultados posibles, representan eventos como subconjuntos, calculan uniones,
-intersecciones y complementos, y distinguen eventos mutuamente excluyentes de
-eventos que juntos cubren el espacio muestral.
-
-- **Ruta compacta de clase:** 40 minutos dentro del bloque asignado a L05.
-- **Extensos para estudio:** `estudiante/leccion_05.pdf` y
-  `estudiante/leccion_05_teoria_conjuntos_espacio_muestral.ipynb`.
-- **Compactos para exposición:** `docente/leccion_05_compacta.pdf` (8 láminas) y
-  `docente/leccion_05_compacta.ipynb` (16 celdas, cinco de código).
-- **Referencia canónica:** OpenStax, *Introductory Business Statistics 2e*,
-  Capítulo 3, Secciones 3.1 y 3.2.
-- **Prerrequisitos:** Colecciones básicas en Python, variables categóricas de la
-  Lección 01, y la distinción entre resultados posibles y datos observados.
-- **Aviso de datos:** Cada registro de despacho es sintético. No se utilizan datos
-  reales de empresas, clientes, instalaciones, socios o datos operativos.
-
-## Ruta compacta — clase de 40 minutos
-
-La presentación expone los fundamentos matemáticos mediante un ejemplo
-autónomo de un dado: elementos, universo, cardinalidad, intersección,
-unión, complemento, disyunción y exhaustividad. La libreta compacta presenta
-por sí misma el caso, los supuestos de simulación y los conceptos necesarios
-para interpretar la práctica: simula 480 despachos con semilla 42 y aplica
-las operaciones a conjuntos de identificadores.
-Por ello $|A\cap B|=45$ cuenta despachos nocturnos y retrasados. El espacio de
-ocho resultados posibles sólo describe las combinaciones de categorías.
-El cálculo usa NumPy y pandas, disponibles en el entorno de la lección.
-
-| Minutos | Objetivo y diapositivas/celdas | Acción docente y comprobación | Transición |
+| Minutos | Objetivo y recurso | Acción y comprobación | Transición |
 |---:|---|---|---|
-| 00–10 | Fundamentos; láminas 1–8. | Explico los eventos del ejemplo autónomo del dado. | Iniciar un caso nuevo. |
-| 10–13 | Posibilidades; celda 1. | Enumero las ocho combinaciones posibles. | Simular registros. |
-| 13–20 | Simulación; celda 2. | Genero 480 filas y leo las frecuencias calculadas. | Formar conjuntos. |
-| 20–28 | Operaciones; celda 3. | Pido predecir y cuento identificadores en intersección, unión y complemento. | Comparar pares. |
-| 28–33 | Propiedades; celda 4. | Contrasto disyunción y exhaustividad sobre los 480 registros. | Consulta nueva. |
-| 33–40 | Integración; celda 5. | Formo $F$, compruebo la unión y explico cada cifra en despachos. | Fin de L05. |
+| 00–10 | Conceptos y universo del dado; presentación pp. 1–2. | Definir experimento, resultado, espacio muestral y evento; comprobar que un evento es subconjunto de S. | Operaciones. |
+| 10–18 | Operaciones; presentación pp. 3–6. | Obtener intersección, unión sin duplicados y complemento; comprobar cardinalidades. | Propiedades. |
+| 18–23 | Disyunción y exhaustividad; presentación pp. 7–8. | Verificar por separado intersección vacía y unión igual a S. | Cambiar de universo. |
+| 23–28 | Ocho tipos; libreta sección 1, celda de código 3. | Ejecutar producto cartesiano y comprobar `|S|=8`. | Registros observados. |
+| 28–34 | Simulación; libreta sección 2, celda de código 6. | Ejecutar 480 despachos con semilla 42; comprobar que tipos y registros tienen unidades distintas. | Operaciones con IDs. |
+| 34–38 | Eventos y propiedades; libreta secciones 3–4, celdas de código 9 y 12. | Comprobar 45 en A∩B, 213 en A∪B y que C,D son disjuntos y exhaustivos. | Consulta final. |
+| 38–40 | Consulta F; libreta sección 5, celda de código 15. | Comprobar 40 despachos exprés retrasados e interpretar la respuesta. | Cierre L05. |
 
-Esta es una estimación de conducción, no un ensayo cronometrado en aula.
+Es una estimación de conducción, sin ensayo cronometrado. La ejecución local
+con dependencias bloqueadas y la revisión visual se registran por separado.
+Las notas fechadas que siguen describen etapas anteriores y pueden mencionar
+rutas, conteos o publicaciones históricos; los recursos vigentes son los
+enlazados arriba.
 
 ## Resultados de Aprendizaje
 
@@ -362,24 +305,16 @@ a esa diferencia ni se infiere una nueva revisión académica.
 - Listar todos los resultados posibles no los hace igualmente probables.
 - Los resultados sintéticos no afirman nada sobre ningún proceso de despacho real.
 
-## Estructura del Paquete
+## Estructura del paquete vigente
 
 ```text
 L05_Teoria_Conjuntos_Espacio_Muestral/
-|-- README.md
-|-- notebooks/
-|   `-- leccion_05_teoria_conjuntos_espacio_muestral.ipynb
-|-- src/
-|   |-- teoria_conjuntos_01_espacio_muestral.py
-|   |-- teoria_conjuntos_02_operaciones_conjuntos.py
-|   `-- teoria_conjuntos_03_eventos_disjuntos.py
-|-- figuras/
-|   |-- teoria_conjuntos_01_espacio_muestral.png
-|   |-- teoria_conjuntos_02_operaciones_conjuntos.png
-|   `-- teoria_conjuntos_03_eventos_disjuntos.png
-`-- diapositivas/
-    |-- leccion_05.tex
-    `-- leccion_05.pdf
+├── docente/        presentación compacta (.tex y .pdf), libreta compacta
+├── estudiante/     presentación extensa (.tex y .pdf), libreta extensa
+├── antecedentes/   compactos anteriores
+├── src/            tres scripts incrementales compartidos
+├── figuras/        tres figuras compartidas
+└── README.md
 ```
 
 ## Ejecución de la Lección
@@ -400,14 +335,14 @@ uv run jupyter nbconvert --execute --to notebook --inplace `
   es/L05_Teoria_Conjuntos_Espacio_Muestral/estudiante/leccion_05_teoria_conjuntos_espacio_muestral.ipynb
 ```
 
-Compila dos veces desde el directorio `diapositivas/`:
+Compila dos veces desde el directorio `estudiante/`:
 
 ```bash
 pdflatex -interaction=nonstopmode -halt-on-error leccion_05.tex
 pdflatex -interaction=nonstopmode -halt-on-error leccion_05.tex
 ```
 
-El PDF retenido integra la ruta de clase y la consulta estudiantil.
+El PDF extenso es la ruta estudiantil de autoestudio.
 El repositorio lo almacena mediante Git LFS.
 
 ## Libreta de Estudio
@@ -441,3 +376,10 @@ no aparece en el libro: el caso, la simulación, las cifras, el código, las
 figuras y la comparación entre disyunción y exhaustividad son materiales
 originales del curso elaborados con datos sintéticos.
 
+## 25/09/2026 · comentarios guía en compactos
+
+Cada celda de código de la libreta compacta docente contiene ahora comentarios explicativos junto a la operación pertinente. Se conservaron el Python ejecutable y las salidas guardadas; una ejecución limpia reprodujo esas salidas. No se cambiaron materiales estudiantiles.
+
+| Libreta | Celdas de código | SHA-256 |
+|---|---:|---|
+| [leccion_05_compacta.ipynb](docente/leccion_05_compacta.ipynb) | 5 | 0604523AB80CB50BCAC3656F4D767524C7B5E4A0B6A307777B98E8E91C1D8BDE |
