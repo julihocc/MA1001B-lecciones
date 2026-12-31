@@ -11,8 +11,8 @@
 \begin{frame}{Counting Techniques I}
 \framesubtitle{Class route -- 40 minutes}
 \textbf{Question:} What counts as one outcome, and how can we count outcomes without double-counting them?
-\begin{block}{By the end, you can}
-Apply the product rule, distinguish permutations from combinations, check a formula by enumeration, and reject an overcounted answer.
+\begin{block}{By the end of this lesson, you}
+apply the product rule, distinguish permutations from combinations, check a formula by enumeration, and reject an overcounted answer.
 \end{block}
 \smallskip
 All facilities, analysts, roles, and restrictions in this lesson are synthetic teaching assumptions.
@@ -106,6 +106,31 @@ The 120 ordered assignments collapse into 20 panels because each panel appears i
 \end{columns}
 \end{frame}
 
+\begin{frame}{General combinations formula}
+We choose \(k\) distinct elements from \(n\), where order does not matter and without repetition. Each selection appears \(k!\) times among the \(P(n,k)\) ordered assignments:
+\[
+\binom{n}{k}=C(n,k)=\frac{P(n,k)}{k!}=\frac{n!}{k!\,(n-k)!}.
+\]
+\vspace{-0.2cm}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{Conventions}
+\(0!=1\), so \(\binom{n}{0}=\binom{n}{n}=1\).\\[2pt]
+On calculators, this often appears as \texttt{nCr}.
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{Symmetry}
+\(\binom{n}{k}=\binom{n}{n-k}\): choosing who is included is equivalent to choosing who is left out.
+\end{block}
+\end{column}
+\end{columns}
+\vspace{0.15cm}
+\[
+\binom{8}{3}=\frac{8\times7\times6}{3\times2\times1}=56=\binom{8}{5}.
+\]
+\end{frame}
+
 \begin{frame}{Restrictions: define the universe first}
 \small
 A four-person group is chosen from five operations analysts $O_1,\ldots,O_5$ and four data specialists $D_1,\ldots,D_4$.
@@ -166,5 +191,54 @@ The notebook checks all 126 candidate subsets and confirms 99 valid ones.
 \textbf{Check:} Why does enumeration support the answer 99 but not choose the formula for us? It compares generated outcomes with the model; we must first define what one outcome is and which restrictions apply.
 \par\smallskip
 \textbf{Next:} L07 counts repeated category labels and asks when a count does not determine a probability.
+\end{frame}
+
+\begin{frame}{Practice 1}
+For each item, describe a specific outcome, decide if order matters, and then count.
+\begin{enumerate}
+\item From five distinct people:
+  \begin{enumerate}
+  \item assign coordination and support roles, without repeating a person;
+  \item choose only a pair, with no roles.
+  \end{enumerate}
+\item From invoices A, B, C, and D, you choose two for review.
+  \begin{enumerate}
+  \item Enumerate all possible pairs and check the total with the formula.
+  \item What changes if the first is reviewed in the morning and the second in the afternoon? Count the outcomes.
+  \end{enumerate}
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Practice 2}
+\begin{enumerate}
+\setcounter{enumi}{2}
+\item A synthetic review chooses 2 invoices from company A, which has 5 available, and 3 from company B, which has 6. How many distinct samples can you form? Justify each stage.
+\item From 8 people, you form a committee of 4 and name a coordinator within the committee.
+  \begin{enumerate}
+  \item Count by first choosing the committee and then the coordinator.
+  \item Count by first choosing the coordinator and then the other three.
+  \item Explain why both counts match.
+  \end{enumerate}
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Solutions}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Item & Outcome & Count \\
+\midrule
+1.1 & ordered pair & \(P(5,2)=5\times4=20\) \\
+1.2 & subset of two & \(\binom{5}{2}=20/2!=10\) \\
+2.1 & \(\{A,B\},\{A,C\},\{A,D\},\{B,C\},\{B,D\},\{C,D\}\) & \(\binom{4}{2}=6\) \\
+2.2 & ordered pair (morning, afternoon) & \(4\times3=12\) \\
+3 & two subsets, one per company & \(\binom{5}{2}\binom{6}{3}=10\times20=200\) \\
+4.1 & committee then coordinator & \(\binom{8}{4}\times4=70\times4=280\) \\
+4.2 & coordinator then three more & \(8\times\binom{7}{3}=8\times35=280\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{0.1cm}
+{\small In 3, we use the product rule: each selection from A is combined with each selection from B. In 4.3, both counts describe the same pairs (committee, coordinator). The notebook verifies 1.1 and 1.2 by enumeration.}
 \end{frame}
 \end{document}
